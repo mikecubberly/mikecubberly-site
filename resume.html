@@ -1871,7 +1871,6 @@
   @media (max-width: 880px) {
     .main { padding-top: 1.2rem; }
     .sidebar { display: none; }
-    .mobile-contact { display: flex; }
   }
   .main-header h1 em { font-size: .54em; font-style: normal; }
   .mobile-contact { position: relative; gap: .85rem; display: none; margin-top: .8rem; color: #e5f7f3; font-size: .83rem; }
@@ -1889,6 +1888,27 @@
   .signal-feature p + p { margin-top: .35rem; }
   .signal-caption { font-size: .76rem; font-weight: 600; color: #315f57; }
   #experience { scroll-margin-top: 1rem; }
+  .company-block { margin-bottom: 1rem; padding: clamp(.85rem, 3vw, 1.6rem); border: 1px solid #cdd7df; border-radius: .85rem; background: #fff; }
+  .company-bar { margin: 0 0 .9rem; padding: 0 0 .9rem; border: 0; border-bottom: 1px solid #dce5e9; }
+  .company-bar-left { min-width: 0; }
+  .company-bar .company-logo { border-radius: 8px !important; width: 52px; height: 44px; box-shadow: none; border: 1px solid #dce5e9; }
+  .company-bar .company-logo.wordmark { width: clamp(67px, 9vw, 115px); padding: 6px; }
+  .company-note { color: #4d5f72; font-size: .75rem; letter-spacing: 0; }
+  .company-tenure { color: #394f60; font-size: .72rem; letter-spacing: 0; }
+  .role-track { padding: 0; margin: 0 0 1rem; gap: 0; }
+  .role-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; align-items: baseline; margin: 0; padding: .55rem .7rem; border-bottom: 1px solid #dce5e9; }
+  .role-row.top { background: #eff7f6; border-radius: .4rem .4rem 0 0; }
+  .role-title-main, .role-title-sub { color: #14243b; font: 600 .96rem/1.3 'IBM Plex Sans', sans-serif; letter-spacing: 0; }
+  .role-date, .role-sub-date { color: #365367; font-size: .8rem; font-weight: 500; white-space: nowrap; letter-spacing: 0; }
+  .signal-feature h2 a { display: inline-flex; align-items: center; gap: .5rem; }
+  .signal-feature h2 img { flex: none; border-radius: .35rem; }
+  @media (max-width: 560px) {
+    .company-bar { display: block; }
+    .company-bar-right { text-align: left; margin-top: .4rem; }
+    .role-row { grid-template-columns: 1fr; }
+    .role-date, .role-sub-date { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .page { animation: none; } }
   @media print {
     .resume-actions, .tool-universe-section { display: none; }
     .signal-feature { break-inside: avoid; }
@@ -1903,8 +1923,7 @@
     <figure class="portrait-shell">
       <img src="mike-cubberly-clean.png" alt="Mike Cubberly">
     </figure>
-    <div class="sidebar-name">Mike<br>Cubberly</div>
-    <div class="sidebar-title">Founder &amp; CEO, Bottle Rocket Growth</div>
+
     <hr class="sidebar-divider">
 
     <div class="sidebar-section">
@@ -2028,7 +2047,7 @@
         <svg class="space-rocket header-space-rocket" viewBox="0 0 32 32"><path d="M18.7 4.4c3.5-1.7 6.6-1.6 8.3-1.4.2 1.7.3 4.8-1.4 8.3l-5.1 10.2-10-10 8.2-7.1Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="21.5" cy="8.8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m11.3 12.4-5.1 1.2-3.1 4.2 8.2.8m8.3 2.1-1.2 5.1-4.2 3.1-.8-8.2M8.7 23.3l-4 4m7-2.4-2.1 3.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/></svg>
         <span class="shooting-star header-space-shooting-star"></span>
       </div>
-      <h1>Mike Cubberly<br><em>Founder &amp; go-to-market operator</em></h1>
+      <h1>Mike Cubberly<em>GTM engineer, operator, and leader</em></h1>
       <div class="mobile-contact"><span>Chicago, IL</span><a href="mailto:mike@bottlerocketgrowth.com">Email</a><a href="https://www.linkedin.com/in/mikecubberly/">LinkedIn</a></div>
       <div class="resume-actions">
         <a href="/mike-cubberly-resume.pdf" download>Download résumé (PDF)</a>
@@ -2046,7 +2065,7 @@
 
     <section class="section signal-feature" id="signalshark" aria-labelledby="signalshark-title">
       <div class="signal-caption">A Bottle Rocket Growth company · Launched December 2026</div>
-      <h2 id="signalshark-title"><a href="https://signalshark.io/">SignalShark <span aria-hidden="true">↗</span></a></h2>
+      <h2 id="signalshark-title"><a href="https://signalshark.io/"><img src="/assets/signalshark.png" width="36" height="36" alt="">SignalShark <span aria-hidden="true">↗</span></a></h2>
       <p>Managed B2B sales research that shows teams who to reach, why now, and what to say.</p>
       <p>Built a research process that verifies market events, identifies the right buyer, and turns each finding into a timely reason to reach out and a message tailored to the channel.</p>
     </section>
@@ -2074,6 +2093,7 @@
         <div class="role-track">
           <div class="role-row top">
             <span class="role-title-main">Founder &amp; CEO</span>
+            <span class="role-date">Nov 2024 – Present</span>
           </div>
         </div>
 
@@ -2113,12 +2133,9 @@
             <span class="role-title-main">Head of Community</span>
             <span class="role-date">Dec 2024 – Present</span>
           </div>
-          <div class="promo-pill">Promoted from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">Community Manager</span>
-              <span class="role-sub-date">Feb – Dec 2024</span>
-            </div>
+            <span class="role-title-sub">Community Manager</span>
+            <span class="role-sub-date">Feb – Dec 2024</span>
           </div>
         </div>
 
@@ -2149,19 +2166,13 @@
             <span class="role-title-main">Head of Customer Success</span>
             <span class="role-date">Aug 2023 – Jan 2024</span>
           </div>
-          <div class="promo-pill">Promoted from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">Community &amp; Platform Manager - Engagement &amp; Enablement</span>
-              <span class="role-sub-date">Jan – Aug 2023</span>
-            </div>
+            <span class="role-title-sub">Community &amp; Platform Manager - Engagement &amp; Enablement</span>
+            <span class="role-sub-date">Jan – Aug 2023</span>
           </div>
-          <div class="promo-pill">Hired Full-Time from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">GTM Consultant, User Community (Contract)</span>
-              <span class="role-sub-date">Dec 2022 – Jan 2023</span>
-            </div>
+            <span class="role-title-sub">GTM Consultant, User Community (Contract)</span>
+            <span class="role-sub-date">Dec 2022 – Jan 2023</span>
           </div>
         </div>
 
@@ -2193,6 +2204,7 @@
         <div class="role-track">
           <div class="role-row top">
             <span class="role-title-main">Full-Cycle B2B Account Executive</span>
+            <span class="role-date">Apr – Oct 2022</span>
           </div>
         </div>
 
@@ -2229,33 +2241,21 @@
             <span class="role-title-main">Expansion Marketing Development Manager</span>
             <span class="role-date">Aug 2021 – Apr 2022</span>
           </div>
-          <div class="promo-pill">Promoted from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">Marketing Development Manager</span>
-              <span class="role-sub-date">Dec 2020 – Aug 2021</span>
-            </div>
+            <span class="role-title-sub">Marketing Development Manager</span>
+            <span class="role-sub-date">Dec 2020 – Aug 2021</span>
           </div>
-          <div class="promo-pill">Promoted from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">Marketing Development Team Lead</span>
-              <span class="role-sub-date">Aug – Dec 2020</span>
-            </div>
+            <span class="role-title-sub">Marketing Development Team Lead</span>
+            <span class="role-sub-date">Aug – Dec 2020</span>
           </div>
-          <div class="promo-pill">Promoted from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">Founding Marketing Development Representative (MDR)</span>
-              <span class="role-sub-date">Dec 2019 – Aug 2020</span>
-            </div>
+            <span class="role-title-sub">Founding Marketing Development Representative (MDR)</span>
+            <span class="role-sub-date">Dec 2019 – Aug 2020</span>
           </div>
-          <div class="promo-pill">Promoted from</div>
           <div class="role-row">
-            <div class="role-sub-wrap">
-              <span class="role-title-sub">Sales Development Representative (SDR)</span>
-              <span class="role-sub-date">Aug – Dec 2019</span>
-            </div>
+            <span class="role-title-sub">Sales Development Representative (SDR)</span>
+            <span class="role-sub-date">Aug – Dec 2019</span>
           </div>
         </div>
 
